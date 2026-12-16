@@ -110,7 +110,20 @@ Requests to `app.market.xiaomi.com/apm/*` carry `_n` (nonce), `_s` (signature) a
 3. Encode the digest with Xiaomi's custom base64 alphabet, no padding.
 4. `updateinfo/v2` is a POST whose form body is signed the same way.
 
+The request fingerprint includes an `oaId` (anonymous advertising id). The store does not validate it —
+fixed, random, all-zeros, empty or omitted all pass every signed endpoint — so the script sends a random
+16-hex value per process; set `MI_APK_OAID=<value>` to pin one.
+
 Full parameter lists, response fields, `commentLevel` values and gotchas are in [`refs/protocol.md`](refs/protocol.md).
+
+## Changelog
+
+- **1.4.1** — `oaId` randomized per process (store ignores the field); `MI_APK_OAID` override
+- **1.4.0** — review paging, `--level good|bad` filter, keyword analysis, `commentLevel` numeric fix
+- **1.3.0** — extra `info` fields (flags, security tags, permission ids, targetSdkVersion, apk/engine, reviewSummary)
+- **1.2.0** — concurrent batch `info`, `--jsonl`, `--out`, `--category` discovery
+- **1.1.0** — `info` and `comments` subcommands
+- **1.0.0** — `resolve`, `url`, `search`, `category`, `download` with signing, resume and md5 verification
 
 ## Measured behaviour
 
