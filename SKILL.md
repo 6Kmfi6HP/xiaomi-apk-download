@@ -183,7 +183,8 @@ python3 $SK resolve --file targets.txt --json | python3 -c 'import json,sys;[pri
 - **限速**：单机 5–10 req/s 是安全区间，批量跑请把 `-j` 控制在 4–8，别开 50。
 - `info` 每个应用最少打 3 个接口（updateinfo → download 元数据 → detail），要评论时再加 1–N 次翻页
 - 评论请求的 `commentLevel` 必须是数字（0/1/2），传字符串会间歇性 400；脚本内部已归一化，`--level good\|bad\|all` 放心用
-- 签名 GET 失败会在重试时重新生成 nonce（旧 nonce 被服务端判无效时不会白重试），比 `resolve` 慢一些，批量查元数据建议 `--comments 0`。
+- 签名 GET 失败会在重试时重新生成 nonce（旧 nonce 被服务端判无效时不会白重试）
+- `oaId` 每进程随机生成（服务端不校验该字段，实测随机/全 0/空/缺省都能过）；要固定就设环境变量 `MI_APK_OAID=...`，比 `resolve` 慢一些，批量查元数据建议 `--comments 0`。
 - **网页下载入口已废**：`app.mi.com/download/{appId}` 现在 302 回详情页并提示维护中，不要走那条。
 - 分类 id 示例：3 旅行、9 购物、11 新闻资讯、14 医疗健康；`0` 为全部。
 

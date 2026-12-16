@@ -80,7 +80,7 @@ resolution=1200*2608 densityDpi=480 densityScaleFactor=3.0
 miuiBigVersionCode=816 miuiBigVersionName=V816 osBigVersionCode=3 osBigVersionName=OS3.0
 marketVersion=40007460 pageConfigVersion=18432101 webResVersion=3193
 hybridFrameworkVersion=13170201 hasGMSCore=true supportedIslandVersion=3
-oaId=6f24320b1e9596bf instance_id=<16 位十六进制，可随机> network=unknown ro=unknown
+oaId=<16 位十六进制，每进程随机；服务端不校验，见下> instance_id=<16 位十六进制，可随机> network=unknown ro=unknown
 ```
 UA 里的机型 / Build 必须与 `model` / `os` 对得上，否则部分接口降级返回空列表。
 
@@ -187,3 +187,11 @@ params：`bottomTab=true feReload=false isNewUI=true sourcePackage=top.app.marke
 - 评论块里未展开的：评论对象的 `userKey/userKeyV2/toUserKey/userType(s)/toUserType(s)/commentType/businessType/curUserLike/subCommentCount/userIcon`；`rateApp.commentAble` 与 `extension.goodCount/badCount/totalCount` 已并入 `reviewSummary`；`stickComment.title` / `comment.title` 固定文案丢弃
 
 需要这些原字段时直接改 `build_info()` 或在脚本外用 `api_detail()` 拿原始 JSON。
+
+## oaId 是否需要真实值
+
+实测服务端**不校验** `oaId`：固定 16 位、随机 16/32/64 位 hex、UUID 带横线、全 0、空串、完全不带该字段，
+`updateinfo / search / download / detail / comments` 五个签名接口全部正常返回。
+
+脚本因此改为每进程随机生成 16 位 hex（`os.urandom(8).hex()`），需要固定值时用环境变量 `MI_APK_OAID=<value>` 覆盖。
+真实设备的 OAID 通常更长（64 位 hex 或 UUID），但对接口行为没有影响。

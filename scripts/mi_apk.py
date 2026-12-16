@@ -32,7 +32,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-VERSION = "1.4.0"
+VERSION = "1.4.1"
 
 SALT = "good luck!"
 TABLE = "leDTKhmg4MafVFp73x6djvLiHn2G9XPruARBwS0q1OzNJt8WobZsQcYyEICk5U-_"
@@ -76,6 +76,11 @@ PROFILE = {
     "hybridFrameworkVersion": "13170201",
     "hasGMSCore": "true", "supportedIslandVersion": "3",
 }
+# Anonymous advertising id. The store does not validate it (tested: fixed, random 16/32/64 hex,
+# UUID, all-zeros, empty and absent all pass every signed endpoint), so a fresh random value per
+# process avoids carrying a shared fingerprint. Override with MI_APK_OAID=... to pin one.
+OAID = os.environ.get("MI_APK_OAID") or os.urandom(8).hex()
+
 CAPS = {
     "ARCoreApkVersion": "-1", "childMode": "0", "clientConfigVersion": "447",
     "clientFlag": "2", "debugMode": "false", "downloadRestriction": "1",
@@ -209,7 +214,7 @@ def _common_params(instance_id=None):
     p["activedTimeInterval"] = "1"
     p["installDay"] = "1"
     p["launchDay"] = "1"
-    p["oaId"] = "6f24320b1e9596bf"
+    p["oaId"] = OAID
     p["instance_id"] = instance_id or os.urandom(8).hex()
     return p
 
